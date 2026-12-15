@@ -1,0 +1,14 @@
+dist
+node_modules
+.vite
+coverage
+playwright-report
+*.svg
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.ico
+*.woff
+*.woff2
