@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { X } from 'lucide-react';
 import { cn } from '@/utils/cn';
 import { Button } from './Button';
@@ -11,7 +11,12 @@ export interface ModalState {
   content: ReactNode;
   size: 'sm' | 'md' | 'lg' | 'xl' | 'full';
   onClose: () => void;
-  open: (options: { title?: string; description?: string; content: ReactNode; size?: 'sm' | 'md' | 'lg' | 'xl' | 'full' }) => void;
+  open: (options: {
+    title?: string;
+    description?: string;
+    content: ReactNode;
+    size?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
+  }) => void;
   close: () => void;
 }
 
@@ -22,13 +27,14 @@ export const useModalStore = create<ModalState>((set) => ({
   content: null,
   size: 'md',
   onClose: () => {},
-  open: (options) => set({ 
-    isOpen: true, 
-    title: options.title, 
-    description: options.description, 
-    content: options.content, 
-    size: options.size ?? 'md' 
-  }),
+  open: (options) =>
+    set({
+      isOpen: true,
+      title: options.title,
+      description: options.description,
+      content: options.content,
+      size: options.size ?? 'md',
+    }),
   close: () => set({ isOpen: false, content: null }),
 }));
 
@@ -53,13 +59,13 @@ export const ModalProvider = ({ children }: { children: React.ReactNode }) => {
     <>
       {children}
       <div
-        className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm animate-fade-in"
+        className="animate-fade-in fixed inset-0 z-50 bg-black/50 backdrop-blur-sm"
         onClick={close}
         aria-hidden="true"
       />
       <div
         className={cn(
-          'fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-h-[90vh] overflow-hidden rounded-xl bg-white dark:bg-dark-surface shadow-xl animate-scale-in',
+          'dark:bg-dark-surface animate-scale-in fixed top-1/2 left-1/2 z-50 max-h-[90vh] w-full -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl bg-white shadow-xl',
           sizes[size]
         )}
         onClick={(e) => e.stopPropagation()}
@@ -70,15 +76,21 @@ export const ModalProvider = ({ children }: { children: React.ReactNode }) => {
         onKeyDown={handleKeyDown}
       >
         {(title || description) && (
-          <div className="flex items-start justify-between p-6 border-b border-surface-200 dark:border-dark-border">
+          <div className="border-surface-200 dark:border-dark-border flex items-start justify-between border-b p-6">
             <div>
               {title && (
-                <h2 id="modal-title" className="text-lg font-semibold text-surface-900 dark:text-dark-text">
+                <h2
+                  id="modal-title"
+                  className="text-surface-900 dark:text-dark-text text-lg font-semibold"
+                >
                   {title}
                 </h2>
               )}
               {description && (
-                <p id="modal-description" className="mt-1 text-sm text-surface-500 dark:text-dark-text-muted">
+                <p
+                  id="modal-description"
+                  className="text-surface-500 dark:text-dark-text-muted mt-1 text-sm"
+                >
                   {description}
                 </p>
               )}
@@ -94,7 +106,7 @@ export const ModalProvider = ({ children }: { children: React.ReactNode }) => {
             </Button>
           </div>
         )}
-        <div className="p-6 overflow-y-auto max-h-[calc(90vh-120px)]">{content}</div>
+        <div className="max-h-[calc(90vh-120px)] overflow-y-auto p-6">{content}</div>
       </div>
     </>
   );
@@ -105,16 +117,16 @@ export const useModal = () => {
   return { open, close };
 };
 
-export const AlertDialog = ({ 
-  isOpen, 
-  onClose, 
-  title, 
-  description, 
-  confirmText = 'Confirm', 
-  cancelText = 'Cancel', 
-  variant = 'default', 
-  onConfirm, 
-  isLoading 
+export const AlertDialog = ({
+  isOpen,
+  onClose,
+  title,
+  description,
+  confirmText = 'Confirm',
+  cancelText = 'Cancel',
+  variant = 'default',
+  onConfirm,
+  isLoading,
 }: {
   isOpen: boolean;
   onClose: () => void;
@@ -135,12 +147,12 @@ export const AlertDialog = ({
   return (
     <>
       <div
-        className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm animate-fade-in"
+        className="animate-fade-in fixed inset-0 z-50 bg-black/50 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
       <div
-        className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-md rounded-xl bg-white dark:bg-dark-surface shadow-xl animate-scale-in"
+        className="dark:bg-dark-surface animate-scale-in fixed top-1/2 left-1/2 z-50 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl bg-white shadow-xl"
         onClick={(e) => e.stopPropagation()}
         role="alertdialog"
         aria-modal="true"
@@ -149,16 +161,22 @@ export const AlertDialog = ({
         onKeyDown={handleKeyDown}
       >
         <div className="p-6">
-          <h2 id="alert-dialog-title" className="text-lg font-semibold text-surface-900 dark:text-dark-text">
+          <h2
+            id="alert-dialog-title"
+            className="text-surface-900 dark:text-dark-text text-lg font-semibold"
+          >
             {title}
           </h2>
           {description && (
-            <p id="alert-dialog-description" className="mt-2 text-sm text-surface-500 dark:text-dark-text-muted">
+            <p
+              id="alert-dialog-description"
+              className="text-surface-500 dark:text-dark-text-muted mt-2 text-sm"
+            >
               {description}
             </p>
           )}
         </div>
-        <div className="border-t border-surface-200 dark:border-dark-border p-4 flex justify-end gap-3">
+        <div className="border-surface-200 dark:border-dark-border flex justify-end gap-3 border-t p-4">
           <Button variant="secondary" onClick={onClose} disabled={isLoading}>
             {cancelText}
           </Button>

@@ -9,7 +9,19 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = 'primary', size = 'md', isLoading = false, children, disabled, type = 'button', ...props }, ref) => (
+  (
+    {
+      className,
+      variant = 'primary',
+      size = 'md',
+      isLoading = false,
+      children,
+      disabled,
+      type = 'button',
+      ...props
+    },
+    ref
+  ) => (
     <button
       ref={ref}
       type={type}
@@ -21,7 +33,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       {isLoading && <span className="button-spinner" aria-hidden="true" />}
       {children}
     </button>
-  ),
+  )
 );
 
 Button.displayName = 'Button';

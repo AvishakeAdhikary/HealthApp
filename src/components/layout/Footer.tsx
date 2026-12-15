@@ -9,7 +9,9 @@ export function Footer() {
           <strong>HealthApp</strong>
         </div>
         <p>Evidence-informed health guidance for educational use. Not a medical diagnosis.</p>
-        <span className="footer-privacy"><Lock size={14} aria-hidden="true" /> Your answers stay private in your browser.</span>
+        <span className="footer-privacy">
+          <Lock size={14} aria-hidden="true" /> Your answers stay private in your browser.
+        </span>
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} HealthApp</span>

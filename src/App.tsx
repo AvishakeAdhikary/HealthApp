@@ -4,8 +4,12 @@ import { Footer } from '@/components/layout/Footer';
 import { ToastProvider } from '@/components/ui/Toast';
 import { ModalProvider } from '@/components/ui/Modal';
 
-const LandingPage = lazy(() => import('@/pages/LandingPage').then((module) => ({ default: module.LandingPage })));
-const AssessmentPage = lazy(() => import('@/pages/AssessmentPage').then((module) => ({ default: module.AssessmentPage })));
+const LandingPage = lazy(() =>
+  import('@/pages/LandingPage').then((module) => ({ default: module.LandingPage }))
+);
+const AssessmentPage = lazy(() =>
+  import('@/pages/AssessmentPage').then((module) => ({ default: module.AssessmentPage }))
+);
 
 export type AppView = 'home' | 'assessment';
 
@@ -28,7 +32,11 @@ function App() {
           <Header onNavigate={setView} currentView={view} />
           <main id="main-content" className="app-main">
             <Suspense fallback={<LoadingFallback />}>
-              {view === 'home' ? <LandingPage onStartAssessment={() => setView('assessment')} /> : <AssessmentPage />}
+              {view === 'home' ? (
+                <LandingPage onStartAssessment={() => setView('assessment')} />
+              ) : (
+                <AssessmentPage />
+              )}
             </Suspense>
           </main>
           <Footer />

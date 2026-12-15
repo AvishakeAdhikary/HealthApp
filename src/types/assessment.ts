@@ -1,6 +1,7 @@
 export type AssessmentKind = 'diabetes' | 'cardiovascular' | 'mental-health' | 'nutrition';
 export type RiskLevel = 'low' | 'moderate' | 'high';
-export type StepId = 'profile' | 'metrics' | 'vitals' | 'lifestyle' | 'history' | 'mind' | 'nutrition';
+export type StepId =
+  'profile' | 'metrics' | 'vitals' | 'lifestyle' | 'history' | 'mind' | 'nutrition';
 
 export interface AssessmentData {
   name: string;
@@ -96,7 +97,8 @@ export const assessmentDefinitions: AssessmentDefinition[] = [
     id: 'diabetes',
     title: 'Diabetes Risk Assessment',
     shortTitle: 'Diabetes',
-    description: 'Evaluate type 2 diabetes risk from your measurements, blood pressure, lifestyle, and medical history.',
+    description:
+      'Evaluate type 2 diabetes risk from your measurements, blood pressure, lifestyle, and medical history.',
     steps: ['profile', 'metrics', 'vitals', 'lifestyle', 'history'],
     time: 'About 4 minutes',
   },
@@ -112,7 +114,8 @@ export const assessmentDefinitions: AssessmentDefinition[] = [
     id: 'mental-health',
     title: 'Mental Wellbeing Check',
     shortTitle: 'Mental Wellbeing',
-    description: 'A private PHQ-2 and GAD-2 screening for mood, anxiety, sleep, stress, and social support.',
+    description:
+      'A private PHQ-2 and GAD-2 screening for mood, anxiety, sleep, stress, and social support.',
     steps: ['profile', 'mind', 'lifestyle'],
     time: 'About 3 minutes',
   },
@@ -120,7 +123,8 @@ export const assessmentDefinitions: AssessmentDefinition[] = [
     id: 'nutrition',
     title: 'Nutrition & Diet Quality',
     shortTitle: 'Nutrition',
-    description: 'Score your daily food and drink habits and get a personalized nutrition breakdown.',
+    description:
+      'Score your daily food and drink habits and get a personalized nutrition breakdown.',
     steps: ['profile', 'metrics', 'nutrition', 'lifestyle'],
     time: 'About 4 minutes',
   },

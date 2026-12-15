@@ -22,12 +22,14 @@ describe('assessment validation', () => {
     expect(errors.email).toBeDefined();
     expect(errors.birthday).toBeDefined();
 
-    expect(getStepErrors('profile', {
-      ...defaultAssessmentData,
-      name: 'John Doe',
-      email: 'john@example.com',
-      birthday: '1990-06-15',
-    })).toEqual({});
+    expect(
+      getStepErrors('profile', {
+        ...defaultAssessmentData,
+        name: 'John Doe',
+        email: 'john@example.com',
+        birthday: '1990-06-15',
+      })
+    ).toEqual({});
   });
 
   it('calculates age with the birthday boundary', () => {

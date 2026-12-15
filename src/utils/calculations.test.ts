@@ -1,5 +1,14 @@
 import { describe, it, expect } from 'vitest';
-import { calculateBMI, assessDiabetesRisk, getBMICategoryLabel, getBMICategoryColor, getRiskLevelLabel, getRiskLevelColor, calculateAge, formatDate } from '@/utils/calculations';
+import {
+  calculateBMI,
+  assessDiabetesRisk,
+  getBMICategoryLabel,
+  getBMICategoryColor,
+  getRiskLevelLabel,
+  getRiskLevelColor,
+  calculateAge,
+  formatDate,
+} from '@/utils/calculations';
 import type { HealthMetrics } from '@/types';
 
 describe('calculateBMI', () => {

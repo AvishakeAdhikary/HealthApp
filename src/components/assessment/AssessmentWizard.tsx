@@ -85,22 +85,36 @@ export function AssessmentWizard({ definition, onComplete, onBack }: AssessmentW
 
       <div className="wizard-progress-block">
         <div className="wizard-progress-copy">
-          <span>Step {currentStep + 1} of {steps.length}</span>
+          <span>
+            Step {currentStep + 1} of {steps.length}
+          </span>
           <strong>{stepLabels[activeStep]}</strong>
         </div>
-        <div className="wizard-progress" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label="Assessment progress">
+        <div
+          className="wizard-progress"
+          role="progressbar"
+          aria-valuenow={progress}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-label="Assessment progress"
+        >
           <span style={{ width: `${progress}%` }} />
         </div>
         <ol className="wizard-steps" aria-label="Assessment steps">
           {steps.map((step, index) => (
-            <li key={step} className={index === currentStep ? 'active' : index < currentStep ? 'complete' : ''}>
+            <li
+              key={step}
+              className={index === currentStep ? 'active' : index < currentStep ? 'complete' : ''}
+            >
               <button
                 type="button"
                 disabled={index > currentStep}
                 onClick={() => index < currentStep && setCurrentStep(index)}
                 aria-current={index === currentStep ? 'step' : undefined}
               >
-                <span className="step-number">{index < currentStep ? <Check size={14} aria-hidden="true" /> : index + 1}</span>
+                <span className="step-number">
+                  {index < currentStep ? <Check size={14} aria-hidden="true" /> : index + 1}
+                </span>
                 <span>{stepLabels[step]}</span>
               </button>
             </li>
@@ -111,12 +125,21 @@ export function AssessmentWizard({ definition, onComplete, onBack }: AssessmentW
       <form className="assessment-form" onSubmit={handleSubmit} noValidate>
         <StepContent step={activeStep} data={data} errors={errors} update={update} />
         <div className="wizard-actions">
-          <Button type="button" variant="secondary" onClick={() => currentStep === 0 ? onBack() : setCurrentStep((step) => step - 1)} disabled={isSubmitting}>
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={() => (currentStep === 0 ? onBack() : setCurrentStep((step) => step - 1))}
+            disabled={isSubmitting}
+          >
             <ArrowLeft size={16} aria-hidden="true" /> Back
           </Button>
           <Button type="submit" isLoading={isSubmitting}>
             {isLastStep ? 'View my results' : 'Continue'}
-            {isLastStep ? <Check size={16} aria-hidden="true" /> : <ArrowRight size={16} aria-hidden="true" />}
+            {isLastStep ? (
+              <Check size={16} aria-hidden="true" />
+            ) : (
+              <ArrowRight size={16} aria-hidden="true" />
+            )}
           </Button>
         </div>
       </form>

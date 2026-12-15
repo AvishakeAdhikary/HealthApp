@@ -1,4 +1,11 @@
-import type { HealthMetrics, BMICalculation, BMICategory, DiabetesRiskAssessment, RiskLevel, RiskFactor } from '@/types';
+import type {
+  HealthMetrics,
+  BMICalculation,
+  BMICategory,
+  DiabetesRiskAssessment,
+  RiskLevel,
+  RiskFactor,
+} from '@/types';
 
 export function calculateBMI(weightKg: number, heightCm: number): BMICalculation {
   const heightM = heightCm / 100;
@@ -87,15 +94,18 @@ export function assessDiabetesRisk(
 
   if (riskScore < 0.3) {
     riskLevel = 'low';
-    recommendation = 'You have a low risk of diabetes. Maintain a healthy lifestyle with regular exercise and balanced nutrition.';
+    recommendation =
+      'You have a low risk of diabetes. Maintain a healthy lifestyle with regular exercise and balanced nutrition.';
     shouldConsultDoctor = false;
   } else if (riskScore < 0.6) {
     riskLevel = 'moderate';
-    recommendation = 'You have a moderate risk of diabetes. Consider consulting a healthcare provider for personalized advice and screening.';
+    recommendation =
+      'You have a moderate risk of diabetes. Consider consulting a healthcare provider for personalized advice and screening.';
     shouldConsultDoctor = true;
   } else {
     riskLevel = 'high';
-    recommendation = 'You have a high risk of diabetes. Please consult a doctor for proper evaluation and guidance as soon as possible.';
+    recommendation =
+      'You have a high risk of diabetes. Please consult a doctor for proper evaluation and guidance as soon as possible.';
     shouldConsultDoctor = true;
   }
 
